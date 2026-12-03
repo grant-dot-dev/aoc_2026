@@ -9,6 +9,7 @@ __pycache__/
 # project files
 */input.txt
 */example.txt
+*.txt
 
 # Distribution / packaging
 .Python
