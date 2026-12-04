@@ -7,26 +7,9 @@ HERE = Path(__file__).parent
 
 def count_fewest_instructions(barcode: str) -> int:
     n = len(barcode)
-
     for k in range(1, n + 1):
-        pattern: list[str | None] = [None] * k
-        valid = True
-
-        for i, colour in enumerate(barcode):
-            if colour == "?":
-                continue
-
-            position = i % k
-
-            if pattern[position] is None:
-                pattern[position] = colour
-            elif pattern[position] != colour:
-                valid = False
-                break
-
-        if valid:
+        if all(len(set(barcode[r::k]) - {"?"}) <= 1 for r in range(k)):
             return k
-
     return n
 
 
