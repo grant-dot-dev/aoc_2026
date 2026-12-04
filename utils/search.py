@@ -6,3 +6,8 @@ def find_all(grid: list[list[str]], char: str) -> list[tuple[int, int]]:
         for c, cell in enumerate(row)
         if cell == char
     ]
+
+
+def find_all_in_str(input: str, char: str) -> list[int]:
+    """Return the index of every character equal to `char`."""
+    return [i for i, c in enumerate(input) if c == char]
