@@ -6,11 +6,15 @@ HERE = Path(__file__).parent
 
 
 def count_fewest_instructions(barcode: str) -> int:
-    n = len(barcode)
-    for k in range(1, n + 1):
-        if all(len(set(barcode[r::k]) - {"?"}) <= 1 for r in range(k)):
-            return k
-    return n
+    """Find the smallest period that all barcode rows can satisfy."""
+    length = len(barcode)
+    for period in range(1, length + 1):
+        if all(
+            len({value for value in barcode[offset::period] if value != "?"}) <= 1
+            for offset in range(period)
+        ):
+            return period
+    return length
 
 
 def part_1():
@@ -23,7 +27,7 @@ def part_1():
 
 
 def part_2():
-    stripped = "".join(parse_input(HERE / "input.txt", False).split())
+    stripped = "".join(parse_input(HERE / "input.txt", False).strip())
     return count_fewest_instructions(stripped)
 
 

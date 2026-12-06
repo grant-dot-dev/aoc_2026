@@ -9,10 +9,12 @@ INDEX = {color: i for i, color in enumerate(PATTERN)}
 
 
 def steps_to(pos: int, color: str) -> int:
+    """Steps clockwise from pos to color (one full lap for a full turn)."""
     return (INDEX[color] - pos) % len(PATTERN) or len(PATTERN)
 
 
 def traverse_the_rainbow(program: str, pos: int = 0) -> int:
+    """Part 1: follow the instruction sequence in its original order."""
     total = 0
     for color in program:
         if color in INDEX:
@@ -22,6 +24,7 @@ def traverse_the_rainbow(program: str, pos: int = 0) -> int:
 
 
 def hop_over_the_rainbow(program: str, pos: int = 0) -> int:
+    """Part 2: repeatedly visit the remaining color furthest clockwise."""
     counts = Counter(c for c in program if c in INDEX)
     total = 0
 
