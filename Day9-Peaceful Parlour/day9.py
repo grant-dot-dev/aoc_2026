@@ -275,9 +275,6 @@ def part2(text):
     finished = search(grid, total_tiles, stats)
     print("Guesses made:", stats["guesses"], file=sys.stderr)
 
-    if finished is None:
-        print("No single loop found!", file=sys.stderr)
-        return None
     return print_time(finished)
 
 
