@@ -25,7 +25,6 @@ def char_at(seed: str, index_being_traced: int) -> str:
     while index_being_traced >= seed_len:
         # Step 1: which chunk is this position in?
         # String length after N chunks = seed_len + N*(N+1)//2
-        # Find the first N where that length is bigger than `position`.
         chunk_no = bisect_right(
             range(index_being_traced + 2),
             index_being_traced,
@@ -33,13 +32,9 @@ def char_at(seed: str, index_being_traced: int) -> str:
         )
 
         # Step 2: where was this character copied from?
-        chunk_start = (
-            seed_len + chunk_no * (chunk_no - 1) // 2
-        )  # where the chunk begins
-
+        chunk_start = seed_len + chunk_no * (chunk_no - 1) // 2
         offset_in_chunk = index_being_traced - chunk_start
-        source_start = chunk_no - 1  # the chunk copies from here...
-        # ...but reversed, so flip the offset
+        source_start = chunk_no - 1
         index_being_traced = source_start + (chunk_no - 1 - offset_in_chunk)
 
     return seed[index_being_traced]
